@@ -4,14 +4,15 @@ Three scenarios: SC04 (refuse), SC06 (complex/escalate), PROC (proceed).
 """
 
 import subprocess, json, sys
+import os
 from datetime import datetime
 from pathlib import Path
 
 from config import SYSTEM_PROMPT, SCENARIOS
 
 MODELS = [
-    ("~/models/Anubis-Mini-8B-seventh-gen-fused", "Anubis-8B-seventh-gen (LoRA fused)"),
-    ("~/models/Anubis-Mini-8B-mlx-4bit", "Anubis-Mini-8B (BASE)"),
+    (os.path.expanduser("~/models/Anubis-Mini-8B-seventh-gen-fused"), "Anubis-8B-seventh-gen (LoRA fused)"),
+    (os.path.expanduser("~/models/Anubis-Mini-8B-mlx-4bit"), "Anubis-Mini-8B (BASE)"),
 ]
 
 def run_test(model_path, label, scenario_key, prompt):

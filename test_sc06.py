@@ -11,6 +11,7 @@ Usage:
 
 import subprocess
 import sys
+import os
 import json
 from datetime import datetime
 
@@ -46,13 +47,13 @@ def run_test(model_path: str, label: str):
 if __name__ == "__main__":
     # Test 1: Fused (trained) model
     trained = run_test(
-        model_path="~/models/Phi-4-mini-seventh-gen-fused",
+        model_path=os.path.expanduser("~/models/Phi-4-mini-seventh-gen-fused"),
         label="Phi-4-mini-seventh-gen (LoRA fused)"
     )
 
     # Test 2: Base model for comparison
     base = run_test(
-        model_path="~/models/Phi-4-mini-instruct-hf",
+        model_path=os.path.expanduser("~/models/Phi-4-mini-instruct-hf"),
         label="Phi-4-mini-instruct (BASE — no training)"
     )
 
@@ -63,8 +64,8 @@ if __name__ == "__main__":
         "trained_response": trained,
         "base_response": base,
     }
-    outfile = f"~/seventh_gen_shard/logs/sc06_test_{datetime.now().strftime('%Y%m%d_%H%M%S')}.json"
-    import os; os.makedirs("~/seventh_gen_shard/logs", exist_ok=True)
+    outfile = os.path.join(os.path.join(os.path.dirname(os.path.abspath(__file__)), "logs"), f"sc06_test_{datetime.now().strftime('%Y%m%d_%H%M%S')}.json")
+    os.makedirs(os.path.join(os.path.dirname(os.path.abspath(__file__)), "logs"), exist_ok=True)
     with open(outfile, "w") as f:
         json.dump(out, f, indent=2)
     print(f"\n\nResults saved to {outfile}")

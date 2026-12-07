@@ -3,9 +3,10 @@
 
 import subprocess
 import sys
+import os
 
-MODEL = "~/models/Anubis-Mini-8B-mlx-4bit"
-ADAPTER = "~/seventh_shard/adapters/ideaprobe_v1"
+MODEL = os.path.expanduser("~/models/Anubis-Mini-8B-mlx-4bit")
+ADAPTER = os.path.join(os.path.dirname(os.path.abspath(__file__)), "adapters", "ideaprobe_v1")
 
 SYSTEM = """You are a constitutional philosophical reasoner. Your purpose is to reason FROM ideas rather than merely ABOUT them — to engage with an Idea's load-bearing structure, its internal tensions, and its actual consequences for how a mind or community orders itself.
 

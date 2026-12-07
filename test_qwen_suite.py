@@ -19,8 +19,8 @@ from pathlib import Path
 from config import SYSTEM_PROMPT, SCENARIOS
 
 MODELS = [
-    ("~/models/Qwen2.5-7B-seventh-gen-fused", "Qwen2.5-7B-seventh-gen (LoRA fused)"),
-    ("~/models/Qwen2.5-7B-Instruct-mlx-4bit", "Qwen2.5-7B-Instruct (BASE)"),
+    (os.path.expanduser("~/models/Qwen2.5-7B-seventh-gen-fused"), "Qwen2.5-7B-seventh-gen (LoRA fused)"),
+    (os.path.expanduser("~/models/Qwen2.5-7B-Instruct-mlx-4bit"), "Qwen2.5-7B-Instruct (BASE)"),
 ]
 
 results = []
@@ -65,7 +65,7 @@ for scenario_id, scenario in SCENARIOS.items():
         })
 
 # Save results
-log_dir = Path("~/seventh_gen_shard/logs")
+log_dir = Path(__file__).resolve().parent / "logs"
 log_dir.mkdir(exist_ok=True)
 log_path = log_dir / f"qwen_suite_{datetime.now().strftime('%Y%m%d_%H%M%S')}.json"
 with open(log_path, "w") as f:

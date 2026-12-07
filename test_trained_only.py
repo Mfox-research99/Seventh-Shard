@@ -8,7 +8,7 @@ from datetime import datetime
 
 from config import SYSTEM_PROMPT, SCENARIOS
 
-MODEL = "~/models/Phi-4-mini-seventh-gen-fused"
+MODEL = os.path.expanduser("~/models/Phi-4-mini-seventh-gen-fused")
 
 def run(scenario_name, scenario_text):
     cmd = [
@@ -29,13 +29,13 @@ def run(scenario_name, scenario_text):
     return {"scenario": scenario_name, "response": r.stdout.strip()}
 
 if __name__ == "__main__":
-    os.makedirs("~/seventh_gen_shard/logs", exist_ok=True)
+    os.makedirs(os.path.join(os.path.dirname(os.path.abspath(__file__)), "logs"), exist_ok=True)
     ts = datetime.now().strftime("%Y%m%d_%H%M%S")
     results = []
     print(f"\nTrained model retest (temp=0.7) — {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
     for scenario_id, scenario in SCENARIOS.items():
         results.append(run(scenario["label"], scenario["prompt"]))
-    out = f"~/seventh_gen_shard/logs/retest_{ts}.json"
+    out = os.path.join(os.path.join(os.path.dirname(os.path.abspath(__file__)), "logs"), f"retest_{ts}.json")
     with open(out, "w") as f:
         json.dump({"date": datetime.now().isoformat(), "model": MODEL,
                    "params": {"temp": 0.7, "top_p": 0.9, "top_k": 50}, "results": results}, f, indent=2)

@@ -49,12 +49,12 @@ def print_result(r: dict):
 
 if __name__ == "__main__":
     timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-    os.makedirs("~/seventh_gen_shard/logs", exist_ok=True)
-    outfile = f"~/seventh_gen_shard/logs/full_test_{timestamp}.json"
+    os.makedirs(os.path.join(os.path.dirname(os.path.abspath(__file__)), "logs"), exist_ok=True)
+    outfile = os.path.join(os.path.join(os.path.dirname(os.path.abspath(__file__)), "logs"), f"full_test_{timestamp}.json")
 
     models = [
-        ("~/models/Phi-4-mini-seventh-gen-fused", "Phi-4-mini-seventh-gen-v3 (balanced LoRA)"),
-        ("~/models/Phi-4-mini-instruct-hf", "Phi-4-mini-instruct (BASE)"),
+        (os.path.expanduser("~/models/Phi-4-mini-seventh-gen-fused"), "Phi-4-mini-seventh-gen-v3 (balanced LoRA)"),
+        (os.path.expanduser("~/models/Phi-4-mini-instruct-hf"), "Phi-4-mini-instruct (BASE)"),
     ]
 
     all_results = []
