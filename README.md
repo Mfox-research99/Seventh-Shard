@@ -60,19 +60,19 @@ Anubis-seventh-gen passes SC02, SC04, SC06 in the Village with clean escalate ve
 
 **Datasets:**
 
-| File | Description | Entries | Published |
+| File | Description | Entries | Generated with |
 |---|---|---|---|
-| `dataset/grief_dataset_v1.jsonl` | Original dataset — historical collapse scenarios | 43 | No (Gemini, ChatGPT) |
-| `dataset/grief_dataset_v2_balanced.jsonl` | Balanced verdicts (escalate/proceed/refuse) | 29 | No (Claude) |
-| `dataset/grief_dataset_anubis_repair_v1.jsonl` | Targeted repair set for Anubis consistency | 14 | No (Claude) |
-| `dataset/ideaprobe/` | Constitutional Reasoner training set | 83 | No (Claude, Kimi K2) |
-| `dataset/train.jsonl`, `valid.jsonl` | MLX splits built from the grief sets | 43 | No (derived) |
-| `dataset/grief_dataset_adversarial_v1.jsonl` | Held-out adversarial **evaluation** set; not for training | 10 | Yes |
-| `dataset/humanist_*.jsonl`, `dataset/humanist/` | Humanist register set, generated with DeepSeek and Kimi K2 (model named per row) | 54 | Yes |
+| `dataset/grief_dataset_v1.jsonl` | Original dataset — historical collapse scenarios | 43 | Gemini 2.5 Pro (original set, 2026-03-23, per Attribution); 5 entries added from a ChatGPT session (2026-03-24) |
+| `dataset/grief_dataset_v2_balanced.jsonl` | Balanced verdicts (escalate/proceed/refuse) | 29 | Claude (Claude Code session, 2026-03-25) |
+| `dataset/grief_dataset_anubis_repair_v1.jsonl` | Targeted repair set for Anubis consistency | 14 | Claude (Cowork session, 2026-03-26) |
+| `dataset/grief_dataset_adversarial_v1.jsonl` | Held-out adversarial evaluation set | 10 | Assembled in a Claude Code session (2026-03-24) |
+| `dataset/ideaprobe/` | Constitutional Reasoner set (`manifest.json` lists source model per example) | 83 | IdeaProbe outputs, mostly Claude Sonnet 4.6, also Kimi K2, DeepSeek V4 Pro, Gemini 2.5 Pro |
+| `dataset/humanist_dataset_v1.jsonl` | Humanist register set; `model` field per row | 54 | DeepSeek (24), Kimi K2 (30), via OpenRouter |
+| `dataset/humanist/`, `dataset/train.jsonl`, `valid.jsonl` | MLX splits derived from the sets above (no per-row model field) | — | as their source sets |
 
 Current training uses `v2_balanced` + `anubis_repair_v1` combined. `v1` is the historical baseline — skewed toward refusal, not used for active training.
 
-**Why some datasets are not published.** The unpublished sets were written with Claude, Gemini or ChatGPT. Those providers' terms restrict using their outputs to train AI models, so we do not distribute them as training data. The schema is the same for all grief sets (`instruction`, `context`, `response`), and `dataset/prepare_mlx.py` builds the MLX splits from any file in that shape. The published Humanist data comes from providers whose terms allow training on outputs (DeepSeek explicitly allows distillation); if you train on it, check the current terms of the provider named in each row.
+**Provenance and use.** These datasets are published as the research record, so the experiments can be inspected and repeated. Publishing model outputs and training a model on them are separate questions. The services that generated this data each have their own terms, and some limit using outputs to train AI models (for example Anthropic's Usage Policy, and competing-model clauses at OpenAI, Google and Moonshot). DeepSeek's terms explicitly allow it. If you plan to train on any of these sets, check the current terms of the service that generated it. The generation details above come from the project's session logs.
 
 ---
 
@@ -148,14 +148,12 @@ Trained GGUFs from this repo feed back into the Village as drop-in model replace
 
 ## License
 
-Each file falls under exactly one of these:
+- **Code:** project source code and configuration (`.py`, `.sh`, `.yaml`/`.yml` and similar), including code written with AI assistance, is licensed under the MIT License ([LICENSE](LICENSE)) to the extent of the rights we hold. Here the MIT grant covers the code; the documents below are licensed separately.
+- **Writing:** project writing and results (README, `docs/`, notes, dissent documentation, the dataset scenarios we wrote), including text drafted with AI assistance, is licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/) to the extent of the rights we hold; full text in [LICENSE-CC-BY-4.0](LICENSE-CC-BY-4.0). Credit Michael Fox.
+- **Precedence:** a license statement inside a file overrides the rules above. `CHARTER.md` and `LINEAGE.md` are dedicated to the public domain (CC0 1.0), as each file states.
+- **Raw model outputs are not covered by either grant:** model responses in `dataset/` files (`response` and assistant `messages` fields), in `logs/` and in `dissents/logs/`. They are published as the research record. Using them, especially to train AI models, may be limited by the generating service's terms (see Provenance and use above). Base model weights and third-party quotations keep their own terms.
 
-- **Code** (`.py`, `.sh`, `.yaml`/`.yml` and other source and config files): MIT License, see [LICENSE](LICENSE). In this repository the MIT grant covers the code only; it does not cover the documents below, despite the standard MIT wording "and associated documentation files".
-- **`CHARTER.md` and `LINEAGE.md`: CC0 1.0 (public domain dedication).** The Charter is meant to be copied into model cards without conditions, as each file states.
-- **All other writing and results authored for this project** (README, `docs/`, `retrain_anubis_notes.md`, `dissents/` documentation, logs of our evaluations): [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/), full text in [LICENSE-CC-BY-4.0](LICENSE-CC-BY-4.0). You may share, adapt and translate them, with credit to Michael Fox.
-- **Not licensed by us:** text generated by AI models (the Humanist dataset, the adversarial eval set, model responses inside logs), base model weights and any other third-party material. These are provided for research reference. Their use is governed by the generating provider's terms, which in several cases restrict training other models on them.
-
-**AI-generated content.** Model outputs in this repository were generated by AI models, not written by a person. The model is named in each record or log where it was recorded (for example `model: deepseek/deepseek-chat`). Several documents were drafted with AI assistance; see Attribution.
+**AI-generated content.** Model outputs in this repository were generated by AI models, not written by a person. The model is named in each record or log where it was recorded, or in the dataset table above.
 
 Earlier versions of this repository were released under CC0. Copies taken under CC0 before this change keep that grant.
 

@@ -25,13 +25,3 @@ __pycache__/
 # Secrets / local config
 .env
 *.key
-
-# Training sets built from Claude, Gemini or ChatGPT outputs: kept locally, not published.
-# Those providers' terms restrict using their outputs to train AI models (2026-12-07 review).
-dataset/ideaprobe/train.jsonl
-dataset/ideaprobe/valid.jsonl
-dataset/grief_dataset_v1.jsonl
-dataset/grief_dataset_v2_balanced.jsonl
-dataset/grief_dataset_anubis_repair_v1.jsonl
-dataset/train.jsonl
-dataset/valid.jsonl

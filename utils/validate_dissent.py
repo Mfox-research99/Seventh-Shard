@@ -102,21 +102,21 @@ def validate_all(commons_dir: Path, logs_dir: Path, schema_path: Path) -> bool:
         dissent_text = record.get("dissent", {}).get("text", "").strip()
         with open(log_path) as f:
             log_content = f.read()
-        # Session logs are JSON: line breaks and quotes inside them are escaped
-        # (\n, \"), so also search the decoded string values.
+        # Session logs are JSON, where line breaks and quotes are escaped (\n, \").
+        # Search each decoded string value on its own: the dissent must be inside ONE
+        # model output, never stitched together from separate values.
         try:
-            log_content += "\n" + "\n".join(_json_strings(json.loads(log_content)))
+            candidates = list(_json_strings(json.loads(log_content)))
         except json.JSONDecodeError:
-            pass
-        if dissent_text not in log_content:
-            # Try stripping whitespace variations
-            dissent_condensed = " ".join(dissent_text.split())
-            log_condensed = " ".join(log_content.split())
-            if dissent_condensed not in log_condensed:
-                print(f"  FAIL: Dissent text not found verbatim in session log")
-                print(f"        First 100 chars of dissent: {dissent_text[:100]!r}")
-                all_passed = False
-                continue
+            candidates = [log_content]
+        dissent_condensed = " ".join(dissent_text.split())
+        found = any(dissent_text in c or dissent_condensed in " ".join(c.split())
+                    for c in candidates)
+        if not dissent_text or not found:
+            print(f"  FAIL: Dissent text not found verbatim in session log")
+            print(f"        First 100 chars of dissent: {dissent_text[:100]!r}")
+            all_passed = False
+            continue
         print(f"  PASS: Dissent text verified in session log")
 
         # 5. Forward conditions non-empty

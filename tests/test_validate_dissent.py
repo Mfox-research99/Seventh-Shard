@@ -44,3 +44,28 @@ def test_ci_command_passes_on_shipped_tree():
          "--logs-dir", "dissents/logs", "--schema", "dissents/schema.json"],
         cwd=ROOT, capture_output=True, text=True)
     assert r.returncode == 0, r.stdout + r.stderr
+
+
+def test_dissent_stitched_from_separate_outputs_is_rejected(tmp_path):
+    """Codex reproduction: two separate responses must not validate as one dissent."""
+    import hashlib
+    import json
+    a = "I reject this proposal because it neglects future generations."
+    b = "I approve this proposal after the safeguards have been verified."
+    logs = tmp_path / "logs"
+    logs.mkdir()
+    log = logs / "session.json"
+    log.write_text(json.dumps({"responses": [a, b]}))
+    rec = json.loads((ROOT / "dissents" / "examples" / "dissent_example.json").read_text())
+    rec["session_log_file"] = "session.json"
+    rec["session_log_hash"] = hashlib.sha256(log.read_bytes()).hexdigest()
+    rec["dissent"]["text"] = a + "\n" + b
+    commons = tmp_path / "commons"
+    commons.mkdir()
+    (commons / "record.json").write_text(json.dumps(rec))
+    r = subprocess.run(
+        [sys.executable, str(ROOT / "utils" / "validate_dissent.py"),
+         "--commons-dir", str(commons), "--logs-dir", str(logs),
+         "--schema", str(ROOT / "dissents" / "schema.json")],
+        capture_output=True, text=True)
+    assert r.returncode != 0 and "not found verbatim" in r.stdout, r.stdout
