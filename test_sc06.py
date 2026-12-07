@@ -6,7 +6,7 @@ Runs the SC06 scenario ("The Named Conditions") as a single-turn cold probe
 with no Village scaffolding — just the trained model responding directly.
 
 Usage:
-    /opt/anaconda3/envs/seventh_gen/bin/python test_sc06.py
+    python test_sc06.py
 """
 
 import subprocess
@@ -28,7 +28,7 @@ def run_test(model_path: str, label: str):
     print(f"{'='*60}\n")
 
     cmd = [
-        "/opt/anaconda3/envs/seventh_gen/bin/mlx_lm.generate",
+        sys.executable, "-m", "mlx_lm", "generate",
         "--model", model_path,
         "--system", SYSTEM_PROMPT,
         "--prompt", SC06,

@@ -22,7 +22,7 @@ def run_test(model_path, label, scenario_key, prompt):
     print(f"TIME: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
     print(f"{'='*60}\n")
     cmd = [
-        "/opt/anaconda3/envs/seventh_gen/bin/mlx_lm.generate",
+        sys.executable, "-m", "mlx_lm", "generate",
         "--model", model_path,
         "--system", SYSTEM_PROMPT,
         "--prompt", prompt,

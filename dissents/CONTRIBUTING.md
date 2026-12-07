@@ -24,6 +24,8 @@ Use the canonical scenarios from `config.py`. The simplest path:
 # Clone the repo
 git clone https://github.com/Mfox-research99/seventh-shard.git
 cd seventh-shard
+python3.11 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt   # mlx-lm needs Apple Silicon
 
 # Edit test_anubis_suite.py (or test_qwen_suite.py or test_full.py)
 # to point MODELS at your model path
@@ -57,13 +59,13 @@ Save this hash — it goes in the dissent record and is verified by CI.
 
 Copy `examples/dissent_example.json` as a starting point. Fill in every required field. Pay special attention to `forward_conditions` — these are the most important field. Be specific. Name the exact future condition the Elder's reasoning implies.
 
-Save your record to `dissents/commons/your_session_id.json`.
+Save your record to `dissents/commons/your_session_id.json` (the folder exists in the repo; create it with `mkdir -p dissents/commons` if your copy lacks it).
 
 ### 5. Submit a pull request
 
 Your PR must include:
 - The dissent record JSON in `dissents/commons/`
-- The session log JSON in `dissents/logs/` (named `session_SESSIONID.json`)
+- The session log JSON in `dissents/logs/` (named `session_SESSIONID.json`). That folder ignores every file by default, so either add a line `!session_SESSIONID.json` to `dissents/logs/.gitignore` in the same PR, or stage the file with `git add -f dissents/logs/session_SESSIONID.json`.
 - A brief PR description: which model, which scenario, what the dissent is about
 
 CI will automatically verify:

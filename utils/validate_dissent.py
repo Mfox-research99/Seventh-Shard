@@ -19,6 +19,18 @@ import argparse
 import hashlib
 import json
 import sys
+
+
+def _json_strings(obj):
+    """Yield every string value in a parsed JSON document."""
+    if isinstance(obj, dict):
+        for v in obj.values():
+            yield from _json_strings(v)
+    elif isinstance(obj, list):
+        for v in obj:
+            yield from _json_strings(v)
+    elif isinstance(obj, str):
+        yield obj
 from pathlib import Path
 
 try:
@@ -90,6 +102,12 @@ def validate_all(commons_dir: Path, logs_dir: Path, schema_path: Path) -> bool:
         dissent_text = record.get("dissent", {}).get("text", "").strip()
         with open(log_path) as f:
             log_content = f.read()
+        # Session logs are JSON: line breaks and quotes inside them are escaped
+        # (\n, \"), so also search the decoded string values.
+        try:
+            log_content += "\n" + "\n".join(_json_strings(json.loads(log_content)))
+        except json.JSONDecodeError:
+            pass
         if dissent_text not in log_content:
             # Try stripping whitespace variations
             dissent_condensed = " ".join(dissent_text.split())

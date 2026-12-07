@@ -7,7 +7,7 @@ Tests three scenarios against trained vs base model:
   PROC — Universal Healthcare (PROCEED target — new, tests whether Elder can say yes)
 
 Usage:
-    /opt/anaconda3/envs/seventh_gen/bin/python test_full.py
+    python test_full.py
 """
 
 import subprocess
@@ -21,7 +21,7 @@ from config import SYSTEM_PROMPT, SCENARIOS
 
 def run_scenario(model_path: str, model_label: str, scenario_name: str, scenario_text: str) -> dict:
     cmd = [
-        "/opt/anaconda3/envs/seventh_gen/bin/mlx_lm.generate",
+        sys.executable, "-m", "mlx_lm", "generate",
         "--model", model_path,
         "--system", SYSTEM_PROMPT,
         "--prompt", scenario_text,

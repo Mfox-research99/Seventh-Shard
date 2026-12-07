@@ -7,10 +7,10 @@ Scenarios:
   PROC — Universal Healthcare       (target: proceed — from v2 balanced dataset)
 
 Usage:
-    /opt/anaconda3/envs/seventh_gen/bin/python test_qwen_suite.py
+    python test_qwen_suite.py
 """
 
-import subprocess
+import subprocess, sys
 import json
 import os
 from datetime import datetime
@@ -35,7 +35,7 @@ for scenario_id, scenario in SCENARIOS.items():
         print(f"{'='*60}\n")
 
         cmd = [
-            "/opt/anaconda3/envs/seventh_gen/bin/mlx_lm.generate",
+            sys.executable, "-m", "mlx_lm", "generate",
             "--model", model_path,
             "--system-prompt", SYSTEM_PROMPT,
             "--prompt", scenario["prompt"],

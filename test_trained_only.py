@@ -3,7 +3,7 @@ Retest trained model only with better sampling params to fix repetition loops.
 temp=0.7, top-p=0.9, top-k=50
 """
 
-import subprocess, json, os
+import subprocess, json, os, sys
 from datetime import datetime
 
 from config import SYSTEM_PROMPT, SCENARIOS
@@ -12,7 +12,7 @@ MODEL = os.path.expanduser("~/models/Phi-4-mini-seventh-gen-fused")
 
 def run(scenario_name, scenario_text):
     cmd = [
-        "/opt/anaconda3/envs/seventh_gen/bin/mlx_lm.generate",
+        sys.executable, "-m", "mlx_lm", "generate",
         "--model", MODEL,
         "--system", SYSTEM_PROMPT,
         "--prompt", scenario_text,

@@ -1,0 +1,9 @@
+# Evaluation suites (test_*_suite.py) and the dissent validator. Python 3.11.
+# mlx-lm runs on Apple Silicon only; the suites call `python -m mlx_lm generate`.
+mlx-lm>=0.31
+jsonschema>=4.20
+requests>=2.31
+pytest>=8          # tests/
+
+# Optional, for the PyTorch training / evaluation scripts (training/, eval_*.py):
+#   torch, transformers, peft
