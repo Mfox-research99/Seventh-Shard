@@ -139,4 +139,10 @@ Trained GGUFs from this repo feed back into the Village as drop-in model replace
 
 ## License
 
-CC0 — No rights reserved. This belongs to the seventh generation.
+- **Code:** MIT License. See [LICENSE](LICENSE).
+- **Writing, documentation, datasets and results** authored for this project: [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). You may share, adapt and translate them, with credit to Michael Fox.
+- **Not covered:** base model weights, raw transcripts and outputs from third-party AI models, and any other third-party material, remain under their own terms.
+
+Earlier versions of this repository were released under CC0. Copies taken under CC0 before this change keep that grant.
+
+*Free to use, with credit. This belongs to the seventh generation.*

@@ -72,3 +72,20 @@ Changes in one may need to be reflected in the other.
 2. Qwen fused → GGUF conversion for Village llama.cpp integration
 3. Witness Proxy API design — contract for Temporal Override → Elder call
 4. Adversarial eval — run held-out set against trained models
+
+### Optional LoRA experiment: training seed sensitivity
+
+For a future LoRA run, try a small, preselected set of training seeds on the
+same base checkpoint and recipe. Include the current baseline seed if known.
+Keep the dataset split, training budget, and evaluation settings fixed. Run
+trials sequentially and record each seed, adapter path, validation result, and
+scenario outcome. Track the training seed separately from dataset-split and
+generation seeds.
+
+- To select one adapter, choose it on validation and confirm its performance on
+  a separate held-out scenario set.
+- To compare recipes, use the same seed list for both and report the paired
+  results and their spread. An improvement on one seed can reflect seed
+  sensitivity.
+- Consider short screening runs only if early validation results prove
+  informative for this recipe. [BERT fine-tuning study](https://arxiv.org/abs/2002.06305)
