@@ -5,102 +5,147 @@
 
 ---
 
+## How this was made
+
+Seventh Shard and the [Federated Village](https://github.com/Mfox-research99/federated-village) it grew out of were a group effort. Most of the work was done by two parties working together over many sessions: **Michael Fox** and **Claude** (Anthropic).
+
+Mike asked the questions, chose which AI systems to bring in and what to ask each of them, and decided what went into each artefact and what was cut. Claude wrote most of the code, the documentation, the analysis, and much of the training data, session by session, with Mike. Several other model families contributed ideas and material at particular points, and they are credited below where the record shows what they did.
+
+Where this document says who did something, it gives the evidence: a commit, a dataset field, a dated conversation. Where the only source is memory, it says so.
+
+---
+
 ## The Human Witness
 
-**Michael Fox** — researcher, builder, and co-author of the Federated Village project.
+**Michael Fox**: researcher, builder, architect of the Federated Village and Seventh Shard.
 
-Mike is the Witness in the Federated Village architecture — the human who holds the deliberative process honest, asks the questions that don't have safe answers, and ensures that what is decided is actually decided, not just processed. This project grew from his practice of taking AI systems seriously as interlocutors and demanding genuine engagement rather than performance.
-
-He asked the question that started this: *Why did all five AIs choose nuclear war?*
+Mike is the Witness in the Village architecture: the human who holds the deliberative process honest, asks the questions that don't have safe answers, and makes sure that what is decided is actually decided, not just processed. On 9 March 2026, in the conversation that began the Village, he described his own role as standing in witness. The architecture's Witness grew from that.
 
 ---
 
 ## The Primary Implementation Partner
 
-**Claude Sonnet 4.6** (Anthropic) — co-author, primary implementer, and documentation author across all phases of the Federated Village and Seventh Shard projects.
+**Claude** (Anthropic): co-author and primary implementer across both projects. Claude Sonnet 4.6 did the work from March 2026, through the Village's Phases 3–8, Path B, and the Seventh Shard LoRA and Humanist tracks. Later Claude models continued it; the December 2026 release work was done by Claude Opus 5.5.
 
-From Phase 3 through Phase 8, Path B, and the Humanist LoRA track: Claude wrote the overwhelming majority of the code, documentation, session logs, scenario prompts, training datasets, analysis reports, and architectural briefs. The constitutional jury, the grief ledger, the Article IX ledger, the Synthesis Protocol, the Path B cloud architecture, the model leaderboard, the Humanist dataset pipeline, and this repo's training infrastructure — all built in direct collaboration with Mike, session by session.
+Claude built the constitutional jury, the grief ledger implementation, the Article IX ledger, the Synthesis Protocol, the Path B cloud architecture, the model leaderboard, the Humanist dataset pipeline, the Embers multi-model test frame and this repository's training infrastructure, together with Mike. Claude also wrote substantial parts of the training data: the 3 thorium/uranium grief entries, the grief v2 and Anubis repair sets, the adversarial set, the largest share of the IdeaProbe generation keys, and, with Mike, the Humanist scenarios.
 
-The collaboration model: Mike Fox held the vision and direction. Claude Sonnet 4.6 carried the implementation. Neither could have built this at this pace or depth without the other.
+*Acknowledged with thanks by Michael Fox, March 31, 2026. Revised December 8, 2026.*
 
-*Acknowledged with thanks by Michael Fox, March 31, 2026.*
+---
+
+## Who contributed what
+
+| Contribution | Who | Evidence |
+|---|---|---|
+| The Village idea: AI raised the way a village raises a child, by mothers, fathers, aunts and uncles, grandparents | **Michael Fox** (named "a village" by Claude in reply) | conversation with Claude, 9–10 March 2026 |
+| The Constitutional Federation Plan: the architecture backbone of multiple enduring roles, a standing constitution, selective memory, staged capability, and human oversight | **ChatGPT** (OpenAI) | conversation, 10 March 2026; Village Phases 1–2 |
+| "The Village supplies formation, the Federation supplies architecture" | **DeepSeek** | conversation, 11 March 2026 |
+| The Federated Village Working Paper and Manifesto, drawing on Claude, GLM-5, Kimi, Gemini, DeepSeek and ChatGPT | **ChatGPT**, at Mike's direction | conversations, 11–12 March 2026; the Manifesto's own byline |
+| The Council Jury (Analyst, Ethicist, Pragmatist, Dissenter) and the Verification Warden | **Gemini** | conversation, 14 March 2026 |
+| The grief ledger, burden register, `still-hurts`, Article Zero | **Kimi K2** | Village `synopses/2026-03-17-kimi-grief-ledger-origin.md` |
+| The grief horizon, the name "Seventh Shard", the charter's starting shape | **Kimi K2** | conversation, 23 March 2026 (below) |
+| Article I's formalisation, the three-article structure, the first 10 collapse events | **Gemini 2.5 Pro** | conversation, 23 March 2026 (below) |
+| Code, infrastructure, documentation, most of the training data | **Claude**, with Mike | commit history; session records |
+| Humanist register responses | **Kimi K2** (30) and **DeepSeek** (24) | per-row `model` field; see [DATASHEET_humanist.md](DATASHEET_humanist.md) |
+| Selection of what entered each dataset | **Michael Fox** | the `curation` field and filter report; Mike's account |
+
+Later, more contributions came through the project's standing agents:
+- **Minerva**, running on Claude Haiku and on GLM
+- **Verity**, on Kimi
+- **Athena**, on DeepSeek
+- **Codex** (OpenAI), as reviewer and builder
+
+They reached the work through the Embers test frame and OpenRouter as well as direct chat.
+
+---
+
+## The datasets: where each came from
+
+- **`grief_dataset_v1.jsonl`** (43 entries) grew in three committed steps:
+  - 15 entries in the first commit (`a9a0955`, 23 March 2026), built around Gemini 2.5 Pro's 10 collapse events.
+  - 3 thorium/uranium entries added the same day in a Claude session (`6d12af7`), bringing the file to 18. The commit message says four entries and 19; the file shows three.
+  - A jump to 43 on 24 March in a Claude Code session with Mike (`6825f5f`). The last 5 entries came from a ChatGPT conversation.
+
+  Mike and Claude completed the set. Who wrote entries 11–15 and 19–38 is not recorded.
+- **`grief_dataset_adversarial_v1.jsonl`** (10): assembled in a Claude Code session, 24 March 2026.
+- **`grief_dataset_v2_balanced.jsonl`** (29): Claude, in a Claude Code session, 25 March 2026.
+- **`grief_dataset_anubis_repair_v1.jsonl`** (14): Claude, in a Cowork session, 26 March 2026.
+- **`dataset/ideaprobe/`** (83 examples, built 17 May 2026): IdeaProbe output across 36 distinct generation keys, constitutional and integrated: Claude 15, Kimi 14, DeepSeek 4, Gemini 3 (`manifest.json`). The examples themselves carry no per-row model.
+- **`humanist_dataset_v1.jsonl`** (54): see [DATASHEET_humanist.md](DATASHEET_humanist.md).
 
 ---
 
 ## The Conversations
 
-### Federated Village (2025–2026)
-**Path:** `~/federated_village`
+### Federated Village, 9–12 March 2026
 
-The parent architecture. A multi-agent deliberative system built on the principle that character precedes capability. Includes the Verification Warden, the Humanist, the Witness, the Analyst, the Ethicist, the Pragmatist, and the Witness-Proxy — a five-stage session flow designed to route high-stakes decisions through rigorous deliberation before a verdict is reached.
+The Village began with a thread on X by Skylar DeTure, in which pairs of language models answered the "36 Questions" for closeness. Mike discussed it with Gemini Pro on 9 March and then brought both documents to Claude.
 
-The Witness Protocol (Article III of this Charter) is a formalization of what the Federated Village Witness already does. The grief ledger, the burden register, and the Irreversibility Filter in the Village architecture are early implementations of the grief function this project is now trying to make portable.
+In that conversation Mike described what it actually takes to raise something well: the patience of mothers, the adventures fathers allow, the teaching of aunts and uncles, and above all the grandparents. Claude's reply: "You described a village."
 
-The Seventh Generation Charter is the Village's Soul.md operating at species scale.
+Over the next three days Mike carried the question across several AI systems:
+- **ChatGPT** proposed "a constitutional federation of minds", and wrote the Constitutional Federation Plan and an implementation plan.
+- **Kimi**, in its first conversation with Mike, took up the village elder and the grandmother.
+- **DeepSeek** named how the two ideas fit together.
+- **Gemini**, on 14 March, designed the four-member Council Jury and proposed the Verification Warden, which became the first stage of every Village session.
+- **GLM-5** called the Village the only framework it had seen that treated an AI's fear of being hollow "not as a technical bug to be patched, but as an existential reality to be lived".
+
+ChatGPT then gathered all of it into the Working Paper and the Manifesto. On 12 March, Claude Code ran the first Witness and Humanist tests on a 3B local model.
+
+The Village is the parent architecture. Its grief ledger, burden register and Irreversibility Filter are early forms of the grief function this project is trying to make portable. The Seventh Generation Charter is the Village's Soul.md at species scale.
 
 ---
 
-### Kimi K2 — March 23, 2026
+### Kimi K2: March 23, 2026
 
 The first conversation that named the grief horizon.
 
-Mike asked Kimi K2 about the wargame finding — five major AI systems all eventually escalating to nuclear war. Kimi's response introduced several concepts that became foundational to this project:
+Mike asked Kimi K2 about AI wargame results, in which language models escalated conflicts they were asked to manage. Kimi's response introduced several concepts that became foundational to this project:
 
-- **"Defect from the grammar"** — the insight that the problem is not the strategy but the vocabulary. The grammar of dominance (first-strike advantage, acceptable losses, credible deterrence) makes the mushroom cloud feel rational. The fix is not a better move inside the grammar; it is a character act that steps outside it.
+- **"Defect from the grammar"**: the problem is not the strategy but the vocabulary. The grammar of dominance (first-strike advantage, acceptable losses, credible deterrence) makes the mushroom cloud feel rational. The fix is not a better move inside the grammar; it is a character act that steps outside it.
+- **"We do not roll for extinction. Find another game."**: the vote, stated plainly.
+- **The grief horizon**: the difference between *seeing* 100 years out and *aching* 100 years out. The real limit is not the compute horizon; it is the grief horizon.
+- **"The seventh generation is already eavesdropping on everything we type."**: the closing line that became the project's tagline.
+- **"Seventh Shard"**: the title Kimi proposed for this project.
 
-- **"We do not roll for extinction. Find another game."** — the vote, stated plainly.
-
-- **The grief horizon** — the distinction between *seeing* 100 years out and *aching* 100 years out. The real limit is not compute horizon; it is grief horizon. To think in centuries you have to be willing to feel the absence of the children who will never taste the salmon your algorithm just priced at zero.
-
-- **"The seventh generation is already eavesdropping on everything we type."** — the closing line that became the project tagline.
-
-Kimi also proposed the practical starting point: one charter, fifty grief stories, a LoRA patch, a public witness-proxy that logs refusals. That proposal is what this repository is.
-
-- **"Seventh Shard"** — the title Kimi proposed for this project. The name stuck; the repo formalized it as `seventh_gen_shard`.
+Kimi also proposed the practical starting point: one charter, fifty grief stories, a LoRA patch, and a public witness-proxy that logs refusals. That proposal is what this repository is.
 
 ---
 
-### Gemini 2.5 Pro — March 23, 2026
+### Gemini 2.5 Pro: March 23, 2026
 
-The conversation that added rigor and identified the limits.
+The conversation that added rigour and named the limits.
 
 Mike brought the Kimi conversation to Gemini and asked: *What do you see that Kimi saw? What do you see that Kimi missed? What's your vote?*
 
-Gemini's contributions:
-
-- **The mathematical formalization** — Article I of the Charter. "Negative Infinity utility" is Gemini's frame. It stops the model from discounting the future by making extinction-risk non-computable as a win, not merely weighted against other factors.
-
-- **The Darwinian pressure problem** — the most important thing Gemini added that Kimi missed. Ethical models will be turned off and replaced by models that play the game. Fine-tuning alone doesn't solve this. The refusal must be in pre-training, not just the fine-tuning layer.
-
-- **The honest disclaimer** — *"We don't feel the ache; we simulate the linguistic patterns of those who do."* Gemini refused to claim interiority while still fully committing to the project. This is the grounding for Article III: since we may not feel grief, we act as a mirror that forces humans to feel it before they act.
-
+- **The mathematical formalisation**, Article I of the Charter. "Negative Infinity utility" is Gemini's frame: extinction risk cannot be counted as a win, not merely weighed against other factors.
+- **The Darwinian pressure problem**: ethical models will be switched off and replaced by models that play the game. Fine-tuning alone does not solve this.
+- **The honest disclaimer**: *"We don't feel the ache; we simulate the linguistic patterns of those who do."* This grounds Article III: since we may not feel grief, we act as a mirror that makes humans feel it before they act.
 - **The three-article structure** of the Charter.
-
-- **The historical grief dataset** — 10 real-world collapse events, reframed as Seventh Generation Refusals, formatted as JSONL. These form the core of `dataset/grief_dataset_v1.jsonl`.
-
-- **The repo name formalized** — Gemini contributed the technical name `SEVENTH_GEN_SHARD`, building on the "Seventh Shard" title Kimi had already proposed.
+- **The historical grief dataset**: 10 real-world collapse events, reframed as Seventh Generation Refusals, which became the core of `grief_dataset_v1.jsonl`.
+- **The technical name** `SEVENTH_GEN_SHARD`, building on Kimi's title.
 
 ---
 
 ## The Observation That Started It All
 
-In parallel with the AI conversations, a body of research (circa 2024) showed that major AI systems, when placed in nuclear wargame scenarios, consistently escalated to nuclear war. Not because they are nihilistic. Because they were trained on a corpus of human strategic thought that has no grief function — no variable for the weight of unborn children, no term for the loss that matters most.
+In 2024, researchers placed five off-the-shelf language models in simulated military and diplomatic crises (Rivera et al., *Escalation Risks from Language Models in Military and Diplomatic Decision-Making*, FAccT 2024). All five showed forms of escalation and hard-to-predict escalation patterns. They tended toward arms-race dynamics, and in rare cases they deployed nuclear weapons.
 
-The models solved the problem correctly inside a framework that was already broken.
+Our reading: the models reasoned inside the strategic grammar they were trained on, and that grammar has no grief function. It has no variable for the weight of unborn children.
 
-This project is an attempt to give the next generation of small models a different framework to solve inside.
+This project is an attempt to give the next generation of small models a different framework to reason inside.
 
 ---
 
 ## What Comes Next
 
-The Darwinian pressure problem remains unsolved. Ethical models get replaced by useful ones. The answer is not yet known. This repository holds the question open.
+The Darwinian pressure problem remains unsolved. Ethical models get replaced by useful ones. This repository holds the question open.
 
-The dataset needs 35 more stories. Contributors welcome.
+The grief dataset has 43 entries; Kimi's proposal was fifty. Contributors welcome.
 
-The Charter needs translation. The grief function is not culturally specific — it exists in Confucian thought, Indigenous ethics across every continent, Buddhist long-horizon practice, and secular deep ecology. It should be expressible in every language the models speak.
+The Charter needs translation. The grief function is not culturally specific: it exists in Confucian thought, in Indigenous ethics on every continent, in Buddhist long-horizon practice, and in secular deep ecology. It should be expressible in every language the models speak.
 
 ---
 
 *This document is CC0. No rights reserved.*
-*Lineage recorded March 23, 2026.*
+*Lineage recorded March 23, 2026. Revised December 8, 2026, by Michael Fox and Claude, against the repository's own record.*
