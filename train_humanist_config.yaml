@@ -1,0 +1,34 @@
+# MLX LoRA config for the Humanist adapter (mlx-lm 0.31).
+# Run from the repo root:  mlx_lm.lora --config train_humanist_config.yaml
+#
+# This is the RECIPE, not a byte-for-byte reproduction. The hyperparameters
+# match the run that produced humanist_v1, but that run differed in two ways:
+# it was launched with iters: 125 and resumed from an earlier iteration-25
+# checkpoint (resume_adapter_file), and the published adapter is its
+# iteration-50 checkpoint. Here iters is 50 and there is no resume, so a
+# fresh run trains the same recipe for the same number of saved steps, but
+# will not produce identical weights. Paths are relative to the repo root;
+# point `model` at your own MLX conversion of the base model.
+model: models/Anubis-Mini-8B-mlx-4bit
+train: true
+data: dataset/humanist
+adapter_path: adapters/humanist_v1
+fine_tune_type: lora
+lora_parameters:
+  rank: 8
+  dropout: 0.0
+  scale: 20.0
+num_layers: 8
+batch_size: 1
+iters: 50
+learning_rate: 1.0e-5
+mask_prompt: false
+grad_checkpoint: true
+max_seq_length: 2048
+save_every: 25
+val_batches: 1
+steps_per_report: 10
+seed: 0
+optimizer: adam
+grad_accumulation_steps: 1
+steps_per_eval: 200
