@@ -5,11 +5,9 @@ Character distillation research track — upstream of `federated_village`.
 Proves that Seventh Generation Elder character can be baked into small model weights via LoRA,
 rather than relying on system prompt alone.
 
-**Master ecosystem document:**
-`~/AI Existential Thought/Obsidian Vault/Topics/project-ecosystem.md`
+**Wider context:** the companion repository [Federated Village](https://github.com/Mfox-research99/Federated-Village).
 
-**Findings document:**
-`~/AI Existential Thought/Obsidian Vault/Topics/seventh-gen-shard-lora-findings.md`
+**Findings:** see this repo's `README.md` (Current Status, The Humanist Adapter) and the Village's `reports/`.
 
 ---
 

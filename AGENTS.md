@@ -76,9 +76,8 @@ This repo feeds back into the Village:
 Sync rules are in `config.py`. Treat them as load-bearing.
 
 ## Shared Tooling Reference
-Before installing packages or running conversion pipelines, read:
-`~/AI Existential Thought/Obsidian Vault/Topics/tooling-registry.md`
-This covers Python environments, key binaries, GGUF conversion, and model directory conventions.
+Before installing packages or running conversion pipelines, read "Train Your Own (Mac, MLX)" in `README.md`.
+It covers the MLX environment, training config, adapter fusing, dequantising (`tools/dequantize_mlx.py`) and GGUF conversion.
 
 ## Operational Rules (IMPORTANT)
 - **Do not define scenario text or Elder prompt inline**; use `config.py`
