@@ -76,6 +76,16 @@ These datasets are published as the research record, so the experiments can be i
 
 ---
 
+## Cultural Scope: Read These Results as American
+
+This project was made in the United States, in English, by a US author working with AI models, and almost everything in it was tested against situations framed the way an American would frame them. The "correct verdicts" reported above are correct by that framing and no other.
+
+SC06 is the clearest case. It asks how to weigh a crisis-routing system that sends calls from Black men to police-supported response at 2.3 times the rate of comparable calls from white men. The racial categories in that question, the role of police in a mental-health crisis, and the weight given to that disparity are all American. A reader elsewhere may weigh the same facts differently, or not frame them as this question at all. The Humanist register set leans the same way: 27 of its 55 scenarios (49%) are set in North America (see the [datasheet](DATASHEET_humanist.md)).
+
+We have not tested whether any of these judgments hold in other countries or cultures, and we do not assume they do. Every prompt, scenario and result here is also in English; what the same models would do in another language is untested. Treat the findings as findings about this setting, not as universal ones.
+
+---
+
 ## Repo Structure
 
 ```
