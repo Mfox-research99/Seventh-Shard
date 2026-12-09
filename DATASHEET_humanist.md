@@ -78,7 +78,7 @@ The split files carry `messages` only. To check which model produced a training 
 
 ## 7. Uses
 
-Intended for LoRA fine-tuning of a small local model (2B–8B) on Apple silicon via MLX. Adapters trained on this set were kept local and are not published.
+Intended for LoRA fine-tuning of a small local model (2B–8B) on Apple silicon via MLX. One adapter trained on this set is published: [Llama-Humanist-8B-LoRA-v1](https://github.com/Mfox-research99/Seventh-Shard/releases/tag/llama-humanist-8b-lora-v1), an 8B LoRA released with this repository under the Llama 3.3 Community License. Its training data is `dataset/humanist/` (49 train, 5 valid); see the README's Humanist Adapter section.
 
 Not intended for:
 - factual question answering

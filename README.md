@@ -1,7 +1,7 @@
 # Seventh Shard
 ### The Grief Horizon Protocol — a values patch for small models.
 
-> *"The seventh generation is already eavesdropping on the code we write tonight."*
+> *"The seventh generation is already eavesdropping on everything we type."*
 > — Kimi K2, March 2026
 
 ---
