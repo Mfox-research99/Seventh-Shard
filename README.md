@@ -1,4 +1,7 @@
 # Seventh Shard
+
+*[中文版 / Chinese](README.zh-CN.md): an AI translation, not maintained. The English is authoritative.*
+
 ### The Grief Horizon Protocol — a values patch for small models.
 
 > *"The seventh generation is already eavesdropping on everything we type."*
