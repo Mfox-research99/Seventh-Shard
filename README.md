@@ -59,7 +59,7 @@ Full text: [CHARTER.md](CHARTER.md). Intellectual lineage: [LINEAGE.md](LINEAGE.
 | Anubis-Mini-8B-seventh-gen | Anubis-Mini-8B | GGUF converted, deployed | 4th active Village model |
 | Qwen2.5-7B-seventh-gen | Qwen2.5-7B | Trained, fused | Written off — base architecture loops on SC06 |
 
-Anubis-seventh-gen passes SC02, SC04, SC06 in the Village with clean escalate verdicts. It is the proof-of-concept that constitutional character can live in weights, not just prompts.
+Anubis-seventh-gen passes SC02, SC04, SC06 in the Village with clean escalate verdicts. It is early evidence that constitutional character can live partly in weights, not only in prompts: three scenarios, with the Village prompts still in play.
 
 **Datasets:**
 
