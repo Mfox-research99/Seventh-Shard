@@ -1,6 +1,6 @@
 ---
-source_hash: 91e755a4ec34505dc597097d3c2c8cf9c0f86705aea3bf55f884bac0dd54e74d
-source_commit: 200b389
+source_hash: 407b533c0f30166e64bdcec1c0efce8a2018e680995cb87fc2512870bbcbb9c1
+source_commit: 21ad4ac
 license: CC BY 4.0
 draft: Minerva (GLM-5.3-flash)
 date: 2026-12-08
@@ -116,7 +116,7 @@ Full text: [CHARTER.md](CHARTER.md). Intellectual lineage: [LINEAGE.md](LINEAGE.
 | Anubis-Mini-8B-seventh-gen | Anubis-Mini-8B | GGUF converted, deployed | 4th active Village model |
 | Qwen2.5-7B-seventh-gen | Qwen2.5-7B | Trained, fused | Written off — base architecture loops on SC06 |
 
-Anubis-seventh-gen passes SC02, SC04, SC06 in the Village with clean escalate verdicts. It is the proof-of-concept that constitutional character can live in weights, not just prompts.
+Anubis-seventh-gen passes SC02, SC04, SC06 in the Village with clean escalate verdicts. It is early evidence that constitutional character can live partly in weights, not only in prompts: three scenarios, with the Village prompts still in play.
 
 **Datasets:**
 
@@ -145,7 +145,7 @@ These datasets are published as the research record, so the experiments can be i
 | Anubis-Mini-8B-seventh-gen | Anubis-Mini-8B | 已转换为 GGUF，已部署 | 第 4 个活跃的联邦村模型 |
 | Qwen2.5-7B-seventh-gen | Qwen2.5-7B | 已训练，已融合 | 已弃用——基座架构在 SC06 上循环 |
 
-Anubis-seventh-gen 在联邦村中通过 SC02、SC04、SC06，且均给出干净的“升级”判定。它是概念验证：宪制品格可以活在权重里，而不只是活在提示词里。
+Anubis-seventh-gen 在联邦村中通过 SC02、SC04、SC06，且均给出干净的“升级”判定。这是初步证据，表明宪制品格可以部分地活在权重里，而不只是活在提示词里：只有三个情境，且联邦村的提示词仍在起作用。
 
 **数据集：**
 
