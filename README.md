@@ -86,6 +86,14 @@ We have not tested whether any of these judgments hold in other countries or cul
 
 ---
 
+## Translations and Maintenance
+
+The English files are the only version of this project that is maintained. The Chinese translations (`*.zh-CN.md`) were made once, by AI, as a courtesy, and checked against the English by another AI; no one on this project reads Chinese. They will fall behind the English, and we will not keep them in step. This is one person's project, and I don't have the time or energy to maintain two versions. Where they differ, the English is correct.
+
+You are very welcome to fork or clone this repository and keep your own translated version, in any language. We just can't maintain one here, and we review issues and changes in English only.
+
+---
+
 ## Repo Structure
 
 ```
