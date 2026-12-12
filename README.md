@@ -1,5 +1,7 @@
 # Seventh Shard
 
+[![tests](https://github.com/Mfox-research99/Seventh-Shard/actions/workflows/tests.yml/badge.svg)](https://github.com/Mfox-research99/Seventh-Shard/actions/workflows/tests.yml)
+
 *[中文版 / Chinese](README.zh-CN.md): an AI translation, not maintained. The English is authoritative.*
 
 ### The Grief Horizon Protocol — a values patch for small models.
