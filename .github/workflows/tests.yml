@@ -1,0 +1,52 @@
+name: tests
+
+# Repo checks that need no model and no key: the home-path guards and the dissent validator's own
+# logic. This is deliberately separate from `Validate Dissent Submission`, which only fires on a pull
+# request that touches dissents/** and answers a different question (is a submitted record intact?).
+#
+# Note what is NOT here: `python utils/validate_dissent.py` on the shipped repository. It currently
+# prints "No dissent records found in commons/. Nothing to validate." and exits 0, so asserting it
+# would be a green tick earned by having no data. Keep it for PR submissions, where it has something
+# to check; keep the suite here, where the validator's behaviour is tested with fixtures.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    name: Repo tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install test dependencies
+        # The model suites at the repo root (test_*_suite.py) need mlx-lm, which is Apple Silicon only.
+        # They are not collected here; tests/ is the portable part.
+        run: pip install pytest jsonschema requests
+
+      - name: Repo tests
+        shell: bash
+        run: |
+          set -o pipefail
+          python -m pytest tests/ -q 2>&1 | tee /tmp/pytest.log
+          # Last "N passed" in the log is pytest's summary line; grep -o avoids relying on leading space.
+          passed=$(grep -oE '[0-9]+ passed' /tmp/pytest.log | tail -1 | cut -d' ' -f1)
+          echo "passed ${passed:-0}"
+          # Floor, measured on a clean Python 3.11 environment: 7 passed.
+          test "${passed:-0}" -ge 7
